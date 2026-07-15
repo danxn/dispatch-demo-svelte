@@ -1,6 +1,6 @@
 import { env } from '$env/dynamic/private'
 
-const MODEL   = 'gemini-3.5-flash'
+const MODEL   = 'gemini-3.1-flash-lite'
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`
 
 // ── Mock mode ─────────────────────────────────────────────────────────────────
