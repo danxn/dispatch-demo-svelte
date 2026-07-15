@@ -37,3 +37,18 @@ model Technician {
   name   String
   orders Order[]
 }
+
+model GeneratedListing {
+  id          String   @id @default(cuid())
+  productId   String
+  marketplace String
+  title       String
+  bullets     Json
+  description String   @db.Text
+  keywords    Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([productId, marketplace])
+  @@index([productId])
+}

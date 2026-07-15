@@ -9,7 +9,8 @@
 		{ href: '/', label: 'Customer' },
 		{ href: '/dispatch', label: 'Dispatcher' },
 		{ href: '/technician', label: 'Technician' },
-		{ href: '/demo', label: 'Storm Demo' }
+		{ href: '/demo', label: 'Storm Demo' },
+		{ href: '/listing', label: 'Listing Optimizer' },
 	];
 </script>
 

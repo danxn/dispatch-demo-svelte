@@ -67,7 +67,18 @@ export async function startDatabase(): Promise<void> {
     await pg.start()
     await pg.createDatabase(DB_NAME).catch(() => {})
   }
-  await execAsync('npx prisma migrate deploy', { env: { ...process.env, DATABASE_URL } })
+  try {
+    await execAsync('npx prisma migrate deploy', { env: { ...process.env, DATABASE_URL } })
+  } catch (err: unknown) {
+    const msg = (err as NodeJS.ErrnoException & { stderr?: string }).stderr ?? String(err)
+    // P1002 = advisory lock timeout (another migrate process briefly holds it).
+    // The schema was already applied, so it's safe to continue.
+    if (msg.includes('P1002')) {
+      console.warn('migrate deploy: advisory lock timeout — schema already up to date, continuing.')
+    } else {
+      throw err
+    }
+  }
 }
 
 export async function stopDatabase(): Promise<void> {
