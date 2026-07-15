@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Order {
+  id           String      @id @default(cuid())
+  customerName String
+  phone        String
+  address      String
+  problemType  String
+  description  String
+  status       String      @default("new")
+  technicianId String?
+  technician   Technician? @relation(fields: [technicianId], references: [id])
+  // Storm-demo fields — null/false for real customer orders. `simulated`
+  // keeps generated load out of the real dispatch/technician views while it
+  // still lives in the same table for the live SQL peek to query honestly.
+  city         String?
+  lat          Float?
+  lng          Float?
+  price        Int?
+  simulated    Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([simulated, createdAt])
+  @@index([city])
+}
+
+model Technician {
+  id     String  @id @default(cuid())
+  name   String
+  orders Order[]
+}

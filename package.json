@@ -1,0 +1,42 @@
+{
+	"name": "dispatch-demo-svelte",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"engines": {
+		"node": ">=20.19"
+	},
+	"prisma": {
+		"schema": "prisma/schema.prisma"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"start": "node --env-file-if-exists=.env build",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"db:generate": "prisma generate",
+		"db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+		"db:seed": "node --env-file-if-exists=.env prisma/seed.mjs",
+		"db:studio": "prisma studio --port 6657"
+	},
+	"dependencies": {
+		"@prisma/client": "^5.0.0",
+		"embedded-postgres": "latest",
+		"maplibre-gl": "^5.24.0",
+		"zod": "^4.4.3"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-node": "^5.5.4",
+		"@sveltejs/kit": "^2.63.0",
+		"@sveltejs/vite-plugin-svelte": "^7.1.2",
+		"@types/node": "^22.0.0",
+		"prisma": "^5.0.0",
+		"svelte": "^5.56.1",
+		"svelte-check": "^4.6.0",
+		"typescript": "^6.0.3",
+		"vite": "^8.0.16"
+	}
+}
